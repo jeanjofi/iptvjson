@@ -17,7 +17,7 @@ premiumplugx ZeeAnmol_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/Zee
 premiumplugx ZeeTV_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/ZeeTV_BTS/WDVLive/*~hmac=5e4385623a8026a60062aa8758aa4e1b70d29fba01a1ff2545aa8224de7aed14
 premiumplugx BigMagic_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/BigMagic_BTS/WDVLive/*~hmac=b6b266f489768e262601d7fb4af67d622b230c2aa9c0847edb8123b298a2e43f
 premiumplugx Zee_24_Kalak_MOB __hdnea__=st=1795887065~exp=1795973465~acl=/*~hmac=f07a0d6da1279692187d7768f0c6b13a0c6a31005206953a546050b7834a806b
-premiumplugx ZeeKannada_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/ZeeKannada_BTS/WDVLive/*~hmac=e23e548b98b7a903a777b9d51cfc29da79700300f413fe82e42f81d9fb0df1ee
+premiumplugx ZeeKannadaHD_BTS __hdnea__=st=1795879855~exp=1795901455~acl=/bpk-tv/ZeeKannadaHD_BTS/WDVLive/*~hmac=4a8154490544cee2fe970a217981c7d642863c2752ac68c6a290d9cbfb44d06f
 premiumplugx ZeeKannadaHD_BTS __hdnea__=st=1795879855~exp=1795901455~acl=/bpk-tv/ZeeKannadaHD_BTS/WDVLive/*~hmac=4a8154490544cee2fe970a217981c7d642863c2752ac68c6a290d9cbfb44d06f
 premiumplugx ZeePowerHD_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/ZeePowerHD_BTS/WDVLive/*~hmac=32bfff2550fe341e072c2f934dbf6ca5df000efa0789634225deb6ef390ee72c
 premiumplugx Zee_Kannada_News_MOB __hdnea__=st=1795887065~exp=1795973465~acl=/*~hmac=f07a0d6da1279692187d7768f0c6b13a0c6a31005206953a546050b7834a806b
@@ -34,10 +34,10 @@ premiumplugx ZeeAction_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/Ze
 premiumplugx AndXploreHD_BTS __hdnea__=st=1795887065~exp=1795973465~acl=/*~hmac=f07a0d6da1279692187d7768f0c6b13a0c6a31005206953a546050b7834a806b
 premiumplugx ZeeClassicSD_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/ZeeClassicSD_BTS/WDVLive/*~hmac=a56e77d9fb13637886524d7ceeda39c7be43e9ebba37fff7727a9f8ffc14c4cb
 premiumplugx AndPictures_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/AndPictures_BTS/WDVLive/*~hmac=02fc8bedfb5900dd0335f56fb995491719b1b07d30f6ff3c2c4018d6a8594674
-premiumplugx ZeeAnmolCinema2_MOB __hdnea__=st=1795866189~exp=1795952589~acl=/*~hmac=4de5ea2be2bb18984c4099f258538f41b1da974a4fa65c605a83510443319f70
+premiumplugx ZeeAnmolCinema2_MOB __hdnea__=st=1795865222~exp=1795951622~acl=/*~hmac=8414701e53247eb829df13e7e2576f0f3905f765492a53ad96bacf7a3e301c78
 premiumplugx ZeeAnmolCinema_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/ZeeAnmolCinema_BTS/WDVLive/*~hmac=dc0bcd3b728cdb63e1d4022f9d4ae05eb1b7cb52e1e64d040df924960928aa93
 premiumplugx ZeeZing_BTS __hdnea__=st=1795879847~exp=1795901447~acl=/bpk-tv/ZeeZing_BTS/WDVLive/*~hmac=6d5db9ac45b6258e130dc2afd1b3be51ceef37919b7fb4f4d2195de00df3e15f
-premiumplugx Zee_News_BTS __hdnea__=st=1795879848~exp=1795901448~acl=/bpk-tv/Zee_News_BTS/WDVLive/*~hmac=04cb748eea64bb32aeb5f92363003d4fc08512b263d75b8da282a902b65edea7
+premiumplugx Zee_News_MOB __hdnea__=st=1795865222~exp=1795951622~acl=/*~hmac=8414701e53247eb829df13e7e2576f0f3905f765492a53ad96bacf7a3e301c78
 premiumplugx Living_Foodz_MOB __hdnea__=st=1795887065~exp=1795973465~acl=/*~hmac=f07a0d6da1279692187d7768f0c6b13a0c6a31005206953a546050b7834a806b
 premiumplugx Zee_SANGAM_MOB __hdnea__=st=1795887065~exp=1795973465~acl=/*~hmac=f07a0d6da1279692187d7768f0c6b13a0c6a31005206953a546050b7834a806b
 premiumplugx Zee_News_MP_Chattisgarh_MOB __hdnea__=st=1795887065~exp=1795973465~acl=/*~hmac=f07a0d6da1279692187d7768f0c6b13a0c6a31005206953a546050b7834a806b
