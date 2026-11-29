@@ -26,6 +26,7 @@ STB_PLUS_URL = "https://jiostbplus.saregojo99.workers.dev"
 #PREMIUM_URL = "https://premiumplugx.top/jiostb/mjelo.php?view=raw"
 #PREMIUM_URL = "https://jtvplusm3u.knvh02v9pi6dct.workers.dev/playlist.m3u"
 PREMIUM_URL = "https://gojo.knvh02v9pi6dct.workers.dev/m3u"
+LITTLECODER_URL = "https://littlecoder.dev/Web/pl.php"
 
 
 JSON_UA = (
@@ -39,13 +40,62 @@ SKEW_SECONDS = 60
 EXP_RE = re.compile(r"(?:^|~)exp=(\d+)(?:~|$)")
 ACL_RE = re.compile(r"(?:^|~)acl=([^~]+)(?:~|$)")
 GLOBAL_ACLS = frozenset({"/*", "*", "/bpk-tv/*"})
+
+
+def littlecoder_headers() -> dict[str, str]:
+    auth = (os.environ.get("LITTLECODER_AUTH") or "").strip() or "sfx_w0rk3r_s3cr3t_2024"
+    return {
+        "Accept": "*/*",
+        "Origin": "https://sflexzio.pages.dev",
+        "Referer": "https://sflexzio.pages.dev/",
+        "X-SF-Worker-Auth": auth,
+    }
+
+
 # Named overlay/cookie feeds. JSON lists and M3U playlists both work.
-# Add ("name", url) and that name is usable as cookieSource in meta_mb.json.
+# Add ("name", url) or ("name", url, headers_dict_or_callable).
 CHANNEL_FEEDS = (
+    ("littlecoder", LITTLECODER_URL, littlecoder_headers),
     # ("binge-giotv", BINGE_URL),
     ("sonujson", SONU_URL),
     ("stbplus", STB_PLUS_URL),
 )
+
+
+def _normalize_feed(row: object) -> tuple[str, str, dict[str, str]]:
+    if isinstance(row, dict):
+        name = str(row.get("name") or "").strip().lower()
+        url = str(row.get("url") or "").strip()
+        extra = row.get("headers") or {}
+    else:
+        items = tuple(row)  # type: ignore[arg-type]
+        name = str(items[0]).strip().lower() if items else ""
+        url = str(items[1]).strip() if len(items) > 1 else ""
+        extra = items[2] if len(items) > 2 else {}
+    if callable(extra):
+        extra = extra() or {}
+    headers = {
+        str(key): str(value).strip()
+        for key, value in dict(extra).items()
+        if str(value).strip()
+    }
+    return name, url, headers
+
+
+def iter_channel_feeds() -> list[tuple[str, str, dict[str, str]]]:
+    feeds: list[tuple[str, str, dict[str, str]]] = []
+    for row in CHANNEL_FEEDS:
+        name, url, headers = _normalize_feed(row)
+        if name and url:
+            feeds.append((name, url, headers))
+    return feeds
+
+
+def feed_spec(name: str) -> Optional[tuple[str, dict[str, str]]]:
+    for key, url, headers in iter_channel_feeds():
+        if key == name:
+            return url, headers
+    return None
 
 
 def _build_source_aliases() -> dict[str, Optional[str]]:
@@ -59,24 +109,22 @@ def _build_source_aliases() -> dict[str, Optional[str]]:
         "premium": "premiumplugx",
         "premiumplugx": "premiumplugx",
     }
-    for name, _url in CHANNEL_FEEDS:
-        key = name.strip().lower()
-        if not key:
+    for name, _url, _headers in iter_channel_feeds():
+        if not name:
             continue
-        aliases[key] = key
-        aliases[key.replace("-", "")] = key
-        aliases[key.replace("_", "")] = key
-        aliases[key.replace("-", "_")] = key
-        head = re.split(r"[-_]", key)[0]
+        aliases[name] = name
+        aliases[name.replace("-", "")] = name
+        aliases[name.replace("_", "")] = name
+        aliases[name.replace("-", "_")] = name
+        head = re.split(r"[-_]", name)[0]
         if head and head not in aliases:
-            aliases[head] = key
-        if key.endswith("json") and len(key) > 4:
-            aliases.setdefault(key[:-4], key)
+            aliases[head] = name
+        if name.endswith("json") and len(name) > 4:
+            aliases.setdefault(name[:-4], name)
     return aliases
 
 
 SOURCE_ALIASES = _build_source_aliases()
-FEED_BY_NAME = {name.strip().lower(): url for name, url in CHANNEL_FEEDS if name.strip()}
 AUTO_OVERLAY_NAME_RE = re.compile(r"^(zee\b|star\s*sports)", re.I)
 _PACKS: dict[str, "PremiumPack"] = {}
 
@@ -120,8 +168,15 @@ PAIR_RE = re.compile(r"\b([0-9a-fA-F]{32}):([0-9a-fA-F]{32})\b")
 CLEARKEYS_RE = re.compile(r"#\s*clearkeys\b", re.I)
 
 
-def fetch_text(url: str, timeout: int = TIMEOUT) -> str:
-    request = urllib.request.Request(url, headers={"User-Agent": JSON_UA})
+def fetch_text(
+    url: str,
+    timeout: int = TIMEOUT,
+    headers: Optional[dict[str, str]] = None,
+) -> str:
+    request_headers = {"User-Agent": JSON_UA}
+    if headers:
+        request_headers.update(headers)
+    request = urllib.request.Request(url, headers=request_headers)
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return response.read().decode("utf-8", errors="replace")
@@ -246,17 +301,17 @@ def resolve_cookie() -> ResolvedCookie:
     except (OSError, ValueError, json.JSONDecodeError, urllib.error.URLError) as error:
         print(f"   primary cookie feed failed ({error})")
 
-    for source, url in CHANNEL_FEEDS:
+    for source, url, headers in iter_channel_feeds():
         print(f"   trying {source} fallback")
         try:
-            resolved = _global_from_named_feed(source, url)
+            resolved = _global_from_named_feed(source, url, headers)
         except (OSError, ValueError, json.JSONDecodeError, urllib.error.URLError) as error:
             print(f"   {source} feed failed ({error})")
             continue
         if resolved:
             return resolved
 
-    names = ", ".join(["allinonereborn", *(name for name, _url in CHANNEL_FEEDS)])
+    names = ", ".join(["allinonereborn", *(name for name, _url, _headers in iter_channel_feeds())])
     raise CookieUnavailable(
         f"no live __hdnea__ cookie with a global ACL (/* or /bpk-tv/*) in {names}"
     )
@@ -318,13 +373,48 @@ def resolve_entry_source(entry: dict) -> str:
     return "global"
 
 
-def unwrap_stream_url(url: str) -> str:
+def _overlay_score(match: PremiumOverride) -> tuple[int, int]:
+    """Prefer multi-key jiopl packs over single-key MOB rows."""
+    keys = match.license_key.count(":") if match.license_key else 0
+    host = urllib.parse.urlsplit(match.url or "").netloc.lower()
+    is_pl = 1 if "jiotvpllive" in host else 0
+    return (keys, is_pl)
+
+
+def overlay_match(entry: dict, stream_url: str, source: str = ""):
+    """Return a live pack row (url+cookie+keys) for this catalog channel."""
+    name = str(entry.get("name") or "")
+    channel_id = str(entry.get("id") or "")
+    preferred = source if source and source != "global" else "premiumplugx"
+    order = [preferred, *(item for item in overlay_source_names() if item != preferred)]
+    best = None
+    best_source = preferred
+    best_score = (-1, -1)
+    for candidate in order:
+        pack = load_source_pack(candidate)
+        match = pack.lookup(stream_url, name, channel_id)
+        if not match or not match.license_key:
+            continue
+        score = _overlay_score(match)
+        if score > best_score:
+            best = match
+            best_source = candidate
+            best_score = score
+            if best_score[0] >= 2 and best_score[1] == 1:
+                break
+    if best:
+        return best, best_source
+    return None, preferred
+
+
+def unwrap_stream_url(url: str, base_url: str = "") -> str:
     """Turn worker /proxy?url= wrappers back into the real CDN URL."""
     raw = (url or "").strip()
     if not raw:
         return ""
-    if raw.startswith("/") and PREMIUM_URL:
-        raw = urllib.parse.urljoin(PREMIUM_URL.rstrip("/") + "/", raw.lstrip("/"))
+    base = (base_url or PREMIUM_URL or "").strip()
+    if raw.startswith("/") and base:
+        raw = urllib.parse.urljoin(base.rstrip("/") + "/", raw.lstrip("/"))
     parsed = urllib.parse.urlsplit(raw)
     query = urllib.parse.parse_qs(parsed.query)
     for key in ("url", "u", "src", "stream"):
@@ -340,8 +430,8 @@ def unwrap_stream_url(url: str) -> str:
     return raw
 
 
-def _clean_premium_url(line: str) -> str:
-    url = unwrap_stream_url(line.strip())
+def _clean_premium_url(line: str, base_url: str = "") -> str:
+    url = unwrap_stream_url(line.strip(), base_url)
     if "|cookie=" in url:
         url = url.split("|cookie=", 1)[0]
     if "?__hdnea__=" in url:
@@ -428,7 +518,9 @@ def _cookie_start(cookie: str) -> int:
     return int(match.group(1)) if match else 0
 
 
-def _parse_premium_m3u(text: str) -> tuple[str, dict[str, PremiumOverride], int]:
+def _parse_premium_m3u(
+    text: str, base_url: str = ""
+) -> tuple[str, dict[str, PremiumOverride], int]:
     header_updated = ""
     pending = {
         "cookie": "",
@@ -469,7 +561,7 @@ def _parse_premium_m3u(text: str) -> tuple[str, dict[str, PremiumOverride], int]
                 pending["id"] = tvg_id
             continue
         if line.startswith("http"):
-            url = _clean_premium_url(line)
+            url = _clean_premium_url(line, base_url)
             slug = stream_slug(url)
             cookie_match = COOKIE_RE.search(line)
             cookie = cookie_from_value(
@@ -552,10 +644,9 @@ def _parse_premium_m3u(text: str) -> tuple[str, dict[str, PremiumOverride], int]
 
 def overlay_source_names() -> tuple[str, ...]:
     names = ["premiumplugx"]
-    for name, _url in CHANNEL_FEEDS:
-        key = name.strip().lower()
-        if key and key not in names:
-            names.append(key)
+    for name, _url, _headers in iter_channel_feeds():
+        if name and name not in names:
+            names.append(name)
     return tuple(names)
 
 
@@ -570,18 +661,20 @@ def _feed_cache_path(source: str) -> Path:
     return Path(root) / f"iptvjson-{safe}.cache"
 
 
-def _fetch_feed_text(source: str, url: str) -> str:
+def _fetch_feed_text(
+    source: str, url: str, headers: Optional[dict[str, str]] = None
+) -> str:
     cache = _feed_cache_path(source)
     if cache.exists():
         print(f"   using cached {source} snapshot ({cache})")
         return cache.read_text(encoding="utf-8")
-    text = fetch_text(url, timeout=PREMIUM_TIMEOUT)
+    text = fetch_text(url, timeout=PREMIUM_TIMEOUT, headers=headers)
     cache.write_text(text, encoding="utf-8")
     return text
 
 
-def _pack_from_m3u(source: str, text: str) -> PremiumPack:
-    last_updated, by_slug, skipped_expired = _parse_premium_m3u(text)
+def _pack_from_m3u(source: str, text: str, base_url: str = "") -> PremiumPack:
+    last_updated, by_slug, skipped_expired = _parse_premium_m3u(text, base_url)
     latest_exp = max((item.expires_at for item in by_slug.values()), default=0)
     now_ist = datetime.now(IST).strftime("%d %b %Y, %I:%M:%S %p IST")
     exp_ist = _fmt_ist(latest_exp) if latest_exp else "unknown"
@@ -648,15 +741,17 @@ def _pack_from_json(source: str, data: object) -> PremiumPack:
     return PremiumPack(last_updated, by_slug)
 
 
-def load_named_feed(source: str, url: str) -> PremiumPack:
+def load_named_feed(
+    source: str, url: str, headers: Optional[dict[str, str]] = None
+) -> PremiumPack:
     print(f"   trying {source} per-channel overlay")
     try:
-        text = _fetch_feed_text(source, url)
+        text = _fetch_feed_text(source, url, headers)
     except (OSError, urllib.error.URLError) as error:
         print(f"   {source} feed failed ({error})")
         return PremiumPack("", {})
     if _looks_like_m3u(text):
-        return _pack_from_m3u(source, text)
+        return _pack_from_m3u(source, text, url)
     try:
         data = json.loads(text)
     except json.JSONDecodeError as error:
@@ -665,15 +760,17 @@ def load_named_feed(source: str, url: str) -> PremiumPack:
     return _pack_from_json(source, data)
 
 
-def _global_from_named_feed(source: str, url: str) -> Optional[ResolvedCookie]:
-    pack = load_named_feed(source, url)
+def _global_from_named_feed(
+    source: str, url: str, headers: Optional[dict[str, str]] = None
+) -> Optional[ResolvedCookie]:
+    pack = load_named_feed(source, url, headers)
     _PACKS[source] = pack
     global_ones = [item for item in pack.by_slug.values() if is_global_acl(item.cookie)]
     if global_ones:
         chosen = max(global_ones, key=lambda item: item.expires_at)
         return ResolvedCookie(chosen.cookie, source, pack.last_updated, chosen.expires_at)
     try:
-        text = _fetch_feed_text(source, url)
+        text = _fetch_feed_text(source, url, headers)
         if _looks_like_m3u(text):
             return None
         return _from_channel_feed(source, json.loads(text))
@@ -765,10 +862,12 @@ def load_source_pack(source: str) -> PremiumPack:
         return cached
     if mapped == "premiumplugx":
         pack = load_named_feed("premiumplugx", PREMIUM_URL)
-    elif mapped in FEED_BY_NAME:
-        pack = load_named_feed(mapped, FEED_BY_NAME[mapped])
     else:
-        print(f"   unknown cookieSource {source!r}; no overlay pack")
-        pack = PremiumPack("", {})
+        spec = feed_spec(mapped)
+        if spec:
+            pack = load_named_feed(mapped, spec[0], spec[1])
+        else:
+            print(f"   unknown cookieSource {source!r}; no overlay pack")
+            pack = PremiumPack("", {})
     _PACKS[mapped] = pack
     return pack

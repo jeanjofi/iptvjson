@@ -11,7 +11,7 @@ from pathlib import Path
 from cookie_feed import (
     CookieUnavailable,
     load_source_pack,
-    overlay_source_names,
+    overlay_match,
     resolve_cookie,
     resolve_entry_source,
 )
@@ -32,47 +32,27 @@ def load_meta_channels() -> list[dict]:
 
 def overlay_stamp(global_ok: bool) -> str:
     channels = load_meta_channels()
-    premium = load_source_pack("premiumplugx")
-    if not global_ok:
-        return premium.stamp() if premium.by_slug else ""
-
-    needed: set[str] = set()
-    overlay_entries: list[tuple[str, dict]] = []
-    if channels:
-        for entry in channels:
-            source = resolve_entry_source(entry)
-            if source == "global":
-                continue
-            needed.add(source)
-            overlay_entries.append((source, entry))
-    else:
+    if not channels:
+        premium = load_source_pack("premiumplugx")
+        if not global_ok:
+            return premium.stamp() if premium.by_slug else ""
         return premium.overlay_stamp()
 
-    packs = {"premiumplugx": premium}
-    for source in needed:
-        if source not in packs:
-            packs[source] = load_source_pack(source)
-
     lines = ["overlay"]
-    for source, entry in overlay_entries:
-        match = None
-        matched_source = source
-        order = [source, *(item for item in overlay_source_names() if item != source)]
-        for candidate in order:
-            pack = packs.get(candidate)
-            if pack is None:
-                pack = load_source_pack(candidate)
-                packs[candidate] = pack
-            match = pack.lookup(
-                str(entry.get("url") or ""),
-                str(entry.get("name") or ""),
-                str(entry.get("id") or ""),
-            )
-            if match:
-                matched_source = candidate
-                break
+    for entry in channels:
+        source = resolve_entry_source(entry)
+        match, matched_source = overlay_match(
+            entry,
+            str(entry.get("url") or entry.get("mpd") or ""),
+            source,
+        )
         if match:
-            lines.append(f"{matched_source} {match.slug} {match.cookie}")
+            lines.append(
+                f"{matched_source} {match.slug} {match.cookie} {match.license_key}"
+            )
+    if len(lines) == 1 and not global_ok:
+        premium = load_source_pack("premiumplugx")
+        return premium.stamp() if premium.by_slug else ""
     return "\n".join(lines) + "\n"
 
 

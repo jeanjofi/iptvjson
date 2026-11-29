@@ -30,10 +30,13 @@ jobs:
         id: cookie
         env:
           FORCE_REBUILD: ${{ github.event.inputs.force || 'false' }}
+          LITTLECODER_AUTH: ${{ secrets.LITTLECODER_AUTH }}
         run: python3 .github/scripts/check_cookie.py
 
       - name: Build jo.m3u
         if: steps.cookie.outputs.changed == 'true'
+        env:
+          LITTLECODER_AUTH: ${{ secrets.LITTLECODER_AUTH }}
         run: python3 .github/scripts/build_jo_m3u.py
 
       - name: Commit & push if changed

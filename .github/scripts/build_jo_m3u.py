@@ -16,7 +16,7 @@ from cookie_feed import (
     cookie_from_value,
     load_source_pack,
     normalize_license_key,
-    overlay_source_names,
+    overlay_match,
     resolve_cookie,
     resolve_entry_source,
     unwrap_stream_url,
@@ -102,18 +102,6 @@ def display_name(feed_name: str, url: str, channel_id: str) -> str:
     return name or channel_name(url, channel_id)
 
 
-def overlay_match(entry: dict, stream_url: str, source: str):
-    name = str(entry.get("name") or "")
-    channel_id = str(entry.get("id") or "")
-    order = [source, *(item for item in overlay_source_names() if item != source)]
-    for candidate in order:
-        pack = load_source_pack(candidate)
-        match = pack.lookup(stream_url, name, channel_id)
-        if match:
-            return match, candidate
-    return None, source
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the JO M3U playlist.")
     parser.add_argument("--limit", type=int, default=0, help="Process only the first N channels.")
@@ -163,18 +151,14 @@ def main() -> int:
         source = resolve_entry_source(entry)
         if source == "global" and not global_ok:
             source = "premiumplugx"
-        match = None
-        if source != "global":
-            match, matched_source = overlay_match(entry, stream_url, source)
-            if match:
-                stream_url = unwrap_stream_url(match.url)
-                cookie = match.cookie
-                overlay_counts[matched_source] += 1
-            elif fallback_cookie:
-                cookie = cookie or fallback_cookie
-                last_resort += 1
+        match, matched_source = overlay_match(entry, stream_url, source)
+        if match:
+            stream_url = unwrap_stream_url(match.url)
+            cookie = match.cookie
+            overlay_counts[matched_source] += 1
         elif fallback_cookie:
             cookie = cookie or fallback_cookie
+            last_resort += 1
         key_id = str(entry.get("keyId") or "").strip().lower()
         key = str(entry.get("key") or "").strip().lower()
         if not stream_url or not cookie or not channel_id:
