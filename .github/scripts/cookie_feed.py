@@ -21,12 +21,12 @@ IST = timezone(timedelta(hours=5, minutes=30))
 PRIMARY_URL = "https://allinonereborn2.online/jstrweb2/cookies.json"
 SONU_URL = "https://sonujson-v7.pages.dev/Data/sports.json"
 BINGE_URL = "https://binge-giotv.pages.dev/data/id.json"
-STB_PLUS_URL = "https://jiostbplus.saregojo99.workers.dev"
-#PREMIUM_URL = "https://jiobkl.ytzinadabaad.workers.dev"
+STB_PLUS_URL = "https://jiobkl.ytzinadabaad.workers.dev"
 #PREMIUM_URL = "https://premiumplugx.top/jiostb/mjelo.php?view=raw"
 #PREMIUM_URL = "https://jtvplusm3u.knvh02v9pi6dct.workers.dev/playlist.m3u"
 PREMIUM_URL = "https://gojo.knvh02v9pi6dct.workers.dev/m3u"
 LITTLECODER_URL = "https://littlecoder.dev/Web/pl.php"
+STREAM4LIV_URL = "https://stream4liv.netlify.app/api/channels?compact=1"
 
 
 JSON_UA = (
@@ -55,9 +55,10 @@ def littlecoder_headers() -> dict[str, str]:
 # Named overlay/cookie feeds. JSON lists and M3U playlists both work.
 # Add ("name", url) or ("name", url, headers_dict_or_callable).
 CHANNEL_FEEDS = (
+    ("stream4liv", STREAM4LIV_URL),
     ("littlecoder", LITTLECODER_URL, littlecoder_headers),
     # ("binge-giotv", BINGE_URL),
-    ("sonujson", SONU_URL),
+    # ("sonujson", SONU_URL),
     ("stbplus", STB_PLUS_URL),
 )
 
@@ -218,6 +219,65 @@ def is_global_acl(cookie: str) -> bool:
     return cookie_acl(cookie) in GLOBAL_ACLS
 
 
+def cookie_expire_value(item: dict) -> object:
+    return item.get("cookie_expire") or item.get("cookie_expires")
+
+
+def cookie_covers_url(cookie: str, url: str) -> bool:
+    """Path-locked ACLs may only ride on the matching stream path."""
+    if not cookie:
+        return False
+    if is_global_acl(cookie):
+        return True
+    acl = cookie_acl(cookie)
+    if not acl:
+        return False
+    prefix = acl.rstrip("*")
+    path = urllib.parse.urlsplit(unwrap_stream_url(url)).path
+    return bool(prefix) and path.startswith(prefix)
+
+
+def json_channel_rows(data: object) -> tuple[str, list[dict]]:
+    if isinstance(data, list):
+        return "", [item for item in data if isinstance(item, dict)]
+    if not isinstance(data, dict):
+        return "", []
+    last_updated = str(data.get("last_updated") or data.get("updatedAt") or "").strip()
+    rows = data.get("channels") or data.get("data") or data.get("items") or []
+    if not isinstance(rows, list):
+        return last_updated, []
+    return last_updated, [item for item in rows if isinstance(item, dict)]
+
+
+def json_tvg_id(item: dict) -> str:
+    raw_id = str(item.get("raw_id") or item.get("rawId") or "").strip()
+    if raw_id:
+        return raw_id
+    tid = str(item.get("id") or item.get("channel_id") or "").strip()
+    if tid.lower().startswith("jio-") and len(tid) > 4:
+        return tid.split("-", 1)[1].strip()
+    return tid
+
+
+def json_license_key(item: dict) -> str:
+    sportlink = item.get("sportlink")
+    if isinstance(sportlink, list):
+        sportlink = ",".join(str(part) for part in sportlink if part)
+    for raw in (
+        item.get("licenseKey"),
+        item.get("license_key"),
+        sportlink,
+    ):
+        normalized = normalize_license_key(str(raw or ""))
+        if normalized:
+            return normalized
+    key_id = str(item.get("keyId") or item.get("key_id") or "").strip().lower()
+    key = str(item.get("key") or "").strip().lower()
+    if re.fullmatch(r"[0-9a-f]{32}", key_id) and re.fullmatch(r"[0-9a-f]{32}", key):
+        return f"{key_id}:{key}"
+    return ""
+
+
 def is_live(cookie: str, explicit: object = None) -> bool:
     expires_at = cookie_expiry(cookie, explicit)
     return expires_at is not None and expires_at > time.time() + SKEW_SECONDS
@@ -255,26 +315,25 @@ def _from_primary(data: object) -> Optional[ResolvedCookie]:
 
 
 def _from_channel_feed(source: str, data: object) -> Optional[ResolvedCookie]:
-    if not isinstance(data, dict):
+    last_updated, rows = json_channel_rows(data)
+    if not rows:
         return None
-    last_updated = str(data.get("last_updated") or data.get("updatedAt") or "").strip()
     skipped_acl = 0
     skipped_expired = 0
     latest_exp = 0
     candidates: list[tuple[int, str]] = []
-    for item in data.get("channels") or []:
-        if not isinstance(item, dict):
-            continue
+    for item in rows:
         cookie = cookie_from_value(item.get("cookie"))
         if not cookie:
             continue
-        exp = cookie_expiry(cookie, item.get("cookie_expire"))
+        explicit = cookie_expire_value(item)
+        exp = cookie_expiry(cookie, explicit)
         if exp:
             latest_exp = max(latest_exp, exp)
-        if not is_live(cookie, item.get("cookie_expire")):
+        if not is_live(cookie, explicit):
             skipped_expired += 1
             continue
-        expires_at = _usable(cookie, item.get("cookie_expire"))
+        expires_at = _usable(cookie, explicit)
         if expires_at is None:
             skipped_acl += 1
             continue
@@ -687,44 +746,45 @@ def _pack_from_m3u(source: str, text: str, base_url: str = "") -> PremiumPack:
 
 
 def _pack_from_json(source: str, data: object) -> PremiumPack:
-    if not isinstance(data, dict):
-        print(f"   {source} feed is not a JSON object")
+    last_updated, rows = json_channel_rows(data)
+    if not rows:
+        print(f"   {source} feed is not a JSON channel list")
         return PremiumPack("", {})
-    last_updated = str(data.get("last_updated") or data.get("updatedAt") or "").strip()
     skipped_expired = 0
+    skipped_acl = 0
     by_slug: dict[str, PremiumOverride] = {}
-    for item in data.get("channels") or []:
-        if not isinstance(item, dict):
-            continue
+    for item in rows:
         cookie = cookie_from_value(item.get("cookie"))
-        stream = str(item.get("url") or item.get("stream_url") or item.get("mpd") or "").strip()
+        stream = _clean_premium_url(
+            str(item.get("url") or item.get("stream_url") or item.get("mpd") or "")
+        )
         slug = stream_slug(stream)
-        tvg_id = str(item.get("id") or item.get("channel_id") or "").strip()
+        tvg_id = json_tvg_id(item)
         if not cookie:
             continue
         if not slug:
             slug = f"id-{tvg_id}" if tvg_id else ""
         if not slug:
             continue
-        if not is_live(cookie, item.get("cookie_expire")):
+        explicit = cookie_expire_value(item)
+        if not is_live(cookie, explicit):
             skipped_expired += 1
             continue
-        expires_at = cookie_expiry(cookie, item.get("cookie_expire")) or 0
+        if not cookie_covers_url(cookie, stream):
+            skipped_acl += 1
+            continue
+        expires_at = cookie_expiry(cookie, explicit) or 0
         previous = by_slug.get(slug.lower())
         if previous and previous.expires_at >= expires_at:
             continue
-        key_id = str(item.get("keyId") or item.get("key_id") or "").strip().lower()
-        key = str(item.get("key") or "").strip().lower()
-        license_key = ""
-        if re.fullmatch(r"[0-9a-f]{32}", key_id) and re.fullmatch(r"[0-9a-f]{32}", key):
-            license_key = f"{key_id}:{key}"
+        license_key = json_license_key(item)
         by_slug[slug.lower()] = PremiumOverride(
             cookie,
             stream,
             slug,
             expires_at,
             license_key,
-            "",
+            str(item.get("userAgent") or item.get("user_agent") or "").strip(),
             "",
             "",
             str(item.get("name") or ""),
@@ -735,7 +795,7 @@ def _pack_from_json(source: str, data: object) -> PremiumPack:
     exp_ist = _fmt_ist(latest_exp) if latest_exp else "unknown"
     print(
         f"   {source}: {len(by_slug)} live path cookies, "
-        f"{skipped_expired} expired "
+        f"{skipped_expired} expired, {skipped_acl} path-locked mismatch "
         f"(last_updated={last_updated}; now={now_ist}; latest_exp={exp_ist})"
     )
     return PremiumPack(last_updated, by_slug)
