@@ -4965,16 +4965,16 @@ https://jiotvmblive.cdn.jio.com/bpk-tv/UIPMPentathlonWC_MOB/WDVLive/index.mpd?__
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=3cd96ce073bb51428a454251943143b8:9cf359bd8e323b05248caacc2b4da6c9,36ce7134ee6753beb5c0126e5c8cce02:c28f9b7c3c5d8b8416820173637770a4,b5185c603f4c5cb794d9dae1b55bce38:c019b2cd8c7944cc90b66cfce3b7132c,8307b4c86cbc54e3a4a635b662e5a44a:41a0b587ea7e3bff24156ef9b27c87dc,4ad1bbe0ba195aceb58a6e5f1ee3cc6f:4804a8a9a97bb14b0488e08942ab85e3
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/SonySportsTen1HDSTB_BTS/WDVLive/*~hmac=4c4f94beeedc3784e41b050077ac569e3d6def057a93a7d86f788ab9a6e60705"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197674~exp=1798219274~acl=/bpk-tv/SonySportsTen1HDSTB_BTS/WDVLive/*~hmac=fa5c29f1b64357db18c5c7a630bbeb6e0fc01a9d0fd6f5986e0e7c8e255864d2"}
 #EXTINF:-1 tvg-id="33722" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/SonyLIV_Sports_1.png" group-title="Ae_Sports",Sony Sports Ten 1 HD
-https://jiotvpllive.cdn.jio.com/bpk-tv/SonySportsTen1HDSTB_BTS/WDVLive/index.mpd?__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/SonySportsTen1HDSTB_BTS/WDVLive/*~hmac=4c4f94beeedc3784e41b050077ac569e3d6def057a93a7d86f788ab9a6e60705
+https://jiotvpllive.cdn.jio.com/bpk-tv/SonySportsTen1HDSTB_BTS/WDVLive/index.mpd?__hdnea__=st=1798197674~exp=1798219274~acl=/bpk-tv/SonySportsTen1HDSTB_BTS/WDVLive/*~hmac=fa5c29f1b64357db18c5c7a630bbeb6e0fc01a9d0fd6f5986e0e7c8e255864d2
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=bc3eb526f6125a33a8f44658daeb03f5:511554c790f7bd575bd0aa1e9c17f34c,48d25597832c5defb1c3c5df4ca1da5c:2d96c38c98d5f2c75d6c53b86d23c98b,be1b0ec2fea6539695669550702a9326:f334264cf8662224630da702b4f682d1,0eca8159b4ed5cb9b205f3a4e7cbe8d2:38a7b3746ab6a687b34f5cc0dfb01ff3,84e65beaaafe5025bcfe200dd578b439:9de2b3c4fab329cc200f5e8fc141a78e
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/SonySportsTen2HDSTB_BTS/WDVLive/*~hmac=77e82ff1e3f7faddfaedd6be1e304a0dbaf7db60e4e2fa9e6b43ef6615160964"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197674~exp=1798219274~acl=/bpk-tv/SonySportsTen2HDSTB_BTS/WDVLive/*~hmac=01dd890f7cd8c0973f269b94cd087a00930f12ed8467be5856df71f736acf395"}
 #EXTINF:-1 tvg-id="3373" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/SonyLIV_Sports_2.png" group-title="Ae_Sports",Sony Sports Ten 2 HD
-https://jiotvpllive.cdn.jio.com/bpk-tv/SonySportsTen2HDSTB_BTS/WDVLive/index.mpd?__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/SonySportsTen2HDSTB_BTS/WDVLive/*~hmac=77e82ff1e3f7faddfaedd6be1e304a0dbaf7db60e4e2fa9e6b43ef6615160964
+https://jiotvpllive.cdn.jio.com/bpk-tv/SonySportsTen2HDSTB_BTS/WDVLive/index.mpd?__hdnea__=st=1798197674~exp=1798219274~acl=/bpk-tv/SonySportsTen2HDSTB_BTS/WDVLive/*~hmac=01dd890f7cd8c0973f269b94cd087a00930f12ed8467be5856df71f736acf395
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=111e6908b965566e97139efddf7ef459:c87903abbc052e1f21e51ebd928d9cb1
@@ -4986,51 +4986,51 @@ https://jiotvmblive.cdn.jio.com/bpk-tv/Ten3_HD_MOB/WDVLive/index.mpd?__hdnea__=s
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=60f0e00fc1eb501d8f4e155572f5467f:5e7ff1b9064a1837363ec691e35443db,42356836f8245f92bcdd44cff7208b27:62b4e4f4ce5e4b6bc2ea1ffcc3949267,e4fa9a394a915031910e1bc4dfbf9964:b1a8b4d229408cbbd94631e203a1719f,339855badd315df0b8a89eea0757ee9f:957d74aa8c9801856f05515e3216a811,f117d12214e1579da8a90a3803958e12:cfdb48f1dde060361517f05dcfc87bfe
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/SonySportsTen4TamSTB_BTS/WDVLive/*~hmac=2accf3816f27230c6ea93f100efd9586e1c789a0788b7204cf3d640bc786c590"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197674~exp=1798219274~acl=/bpk-tv/SonySportsTen4TamSTB_BTS/WDVLive/*~hmac=b0dbb660939e4731e4b14fec40f7a0b57d97a1957a9b3ae2d67367d8d62d129c"}
 #EXTINF:-1 tvg-id="3397" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/SonyLIV_Sports_4_Tamil.png" group-title="Ae_Sports",Sony Sports Ten 4 Tamil
-https://jiotvpllive.cdn.jio.com/bpk-tv/SonySportsTen4TamSTB_BTS/WDVLive/index.mpd?__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/SonySportsTen4TamSTB_BTS/WDVLive/*~hmac=2accf3816f27230c6ea93f100efd9586e1c789a0788b7204cf3d640bc786c590
+https://jiotvpllive.cdn.jio.com/bpk-tv/SonySportsTen4TamSTB_BTS/WDVLive/index.mpd?__hdnea__=st=1798197674~exp=1798219274~acl=/bpk-tv/SonySportsTen4TamSTB_BTS/WDVLive/*~hmac=b0dbb660939e4731e4b14fec40f7a0b57d97a1957a9b3ae2d67367d8d62d129c
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=45825561f4ef516691a9e16d1d35dd1d:3951fe7fbf4b0b33e6246fc401f76797,bf95222d9be85d85a91281e796e99481:bc932276031b3e63758cf67b147c3557,f217e9fe133e5b948c323abef1e39b47:63640dc4430d14003def0c97a2dbab4d,eda3132244745c10920b01536bc8a75b:2b5f8bdba279032943a040078bb22b35,06dd6287c4b956419d15d6c8e513aeed:a82d6b850b5c281c0054fc6d55e1c6ba
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/Star_Sports_HD1_BTS/WDVLive/*~hmac=3b5b7eaa508560db5335e66b791ad6cbd09603859106903f9620989605c773c5"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197675~exp=1798219275~acl=/bpk-tv/Star_Sports_HD1_BTS/WDVLive/*~hmac=6b056e71c4fcf12bef5326bc1413c17233d7f3bb64d2741b4449abb57463815a"}
 #EXTINF:-1 tvg-id="1106" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Star_Sports_1.png" group-title="Ae_Sports",Star Sports 1 HD
-https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_HD1_BTS/WDVLive/index.mpd?__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/Star_Sports_HD1_BTS/WDVLive/*~hmac=3b5b7eaa508560db5335e66b791ad6cbd09603859106903f9620989605c773c5
+https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_HD1_BTS/WDVLive/index.mpd?__hdnea__=st=1798197675~exp=1798219275~acl=/bpk-tv/Star_Sports_HD1_BTS/WDVLive/*~hmac=6b056e71c4fcf12bef5326bc1413c17233d7f3bb64d2741b4449abb57463815a
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=b99144f27b865d6ba1007fead82b2783:b2f10f09a771327b9bc69484d78e4595,04204c98718a52bf9e88d5e676fd7a63:7eebb539b03f674a26e84ae096320c70,33fab6f82a59590eb875f949389e03a9:26eff9e972154e624faf259ae0ee78ec,a5ad7dec861451a49029044a3b9d30bb:eff028a1ed3253b6a68b6a9cb4f1a0e4,c1ea31b9099b5030b14b67b41dc547d2:db74fb55442bc9cf7e8e9f364b3fe37f
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/Star_Sports_HD2_BTS/WDVLive/*~hmac=42eb16cac9515543d63fe7fddd50502be871de3f6cdaa7d6fd4732cdae5b6e9d"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197675~exp=1798219275~acl=/bpk-tv/Star_Sports_HD2_BTS/WDVLive/*~hmac=d942febc98f5613c0b99459b495678bb73a28a0162989d029bf05b3c292befde"}
 #EXTINF:-1 tvg-id="1109" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Star_Sports_2.png" group-title="Ae_Sports",Star Sports 2 HD
-https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_HD2_BTS/WDVLive/index.mpd?__hdnea__=st=1798196099~exp=1798217699~acl=/bpk-tv/Star_Sports_HD2_BTS/WDVLive/*~hmac=42eb16cac9515543d63fe7fddd50502be871de3f6cdaa7d6fd4732cdae5b6e9d
+https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_HD2_BTS/WDVLive/index.mpd?__hdnea__=st=1798197675~exp=1798219275~acl=/bpk-tv/Star_Sports_HD2_BTS/WDVLive/*~hmac=d942febc98f5613c0b99459b495678bb73a28a0162989d029bf05b3c292befde
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=8fc8499852ea5182b2a9307bd921cea1:c0ff2fbd59e26d6633f98af470c4d7b6,272c9b98274250f1b0bae9e19612275a:0fbbb12efcf16e2817b3c881847b2abf,fe38155e1cee53778db627b35bd2d20b:13d7c44c0e3fee8d9186a0491207629c,337fe34bbf2152c1bfe5ea8787072cd4:4efacd3a5af887dea393f0b957d266b6,cc04426ac28359a7b620934ddbbecb7c:0074c460557b1f21a60fa0aada550e3a
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196100~exp=1798217700~acl=/bpk-tv/Star_Sports_Select_HD_1_BTS/WDVLive/*~hmac=e1210bf042af8ac0b31f41ae13e7458d1def67c31d1c24e829511c004729bad2"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197676~exp=1798219276~acl=/bpk-tv/Star_Sports_Select_HD_1_BTS/WDVLive/*~hmac=16bc02a90c1c7b10f33a48c7d8150467c36d40e151504a2a7be6f3594acc28f6"}
 #EXTINF:-1 tvg-id="460" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Star_Sports_Select_1.png" group-title="Ae_Sports",Star Sports Select 1 HD
-https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_Select_HD_1_BTS/WDVLive/index.mpd?__hdnea__=st=1798196100~exp=1798217700~acl=/bpk-tv/Star_Sports_Select_HD_1_BTS/WDVLive/*~hmac=e1210bf042af8ac0b31f41ae13e7458d1def67c31d1c24e829511c004729bad2
+https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_Select_HD_1_BTS/WDVLive/index.mpd?__hdnea__=st=1798197676~exp=1798219276~acl=/bpk-tv/Star_Sports_Select_HD_1_BTS/WDVLive/*~hmac=16bc02a90c1c7b10f33a48c7d8150467c36d40e151504a2a7be6f3594acc28f6
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=2b307daa57a75698acfac3e85d4ff8c5:d3c17909d061caa2e0a9c75e195ae3d4,22531ef1b5805a5cb5afc03f33468fac:3dfc474db4086f173d342f20cdc8e04c,0fde10db386c58aaa92f5932092f0039:db555aaa769ad60c24dc1ef9005a056b,2af0f67137b15f5aabcaa3f2661ba59d:f3a33dbc38942246a89ff471d0062c66,c18272dca01056fb83d6ef0cfd0a93ad:52b8bf00ebe06d6e7cdcd221faed846a
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196100~exp=1798217700~acl=/bpk-tv/Star_Sports_Select_2_BTS/WDVLive/*~hmac=b22ffbb3c560901918845cb55dbbcbf2d265ddc5d8ac07c711c973b2f487dcb8"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197676~exp=1798219276~acl=/bpk-tv/Star_Sports_Select_2_BTS/WDVLive/*~hmac=bcedb3690ece628e7c0a257c5dcd19d782f745426affb112feb1fd628fee9d6a"}
 #EXTINF:-1 tvg-id="461" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Star_Sports_Select_2.png" group-title="Ae_Sports",Star Sports Select 2 HD
-https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_Select_2_BTS/WDVLive/index.mpd?__hdnea__=st=1798196100~exp=1798217700~acl=/bpk-tv/Star_Sports_Select_2_BTS/WDVLive/*~hmac=b22ffbb3c560901918845cb55dbbcbf2d265ddc5d8ac07c711c973b2f487dcb8
+https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_Select_2_BTS/WDVLive/index.mpd?__hdnea__=st=1798197676~exp=1798219276~acl=/bpk-tv/Star_Sports_Select_2_BTS/WDVLive/*~hmac=bcedb3690ece628e7c0a257c5dcd19d782f745426affb112feb1fd628fee9d6a
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=1e9099af7f025ad6b3fd363bb2db8faf:c45a762695c40f6675b8b56ac50e97a5,8d89858c927e55a2b03faaa98fca9eb2:f74858f329157adebdbc5556d0417f47,1e6246cad111577f90bd2082378b7ed2:976e4e4f92d10b8d1702559a9babb5e0,2487a38f900d5fe1ba98eed635d96c6e:58e2099b555b7ea59dee0b957b694cea,439d31fa05525a99b856e852d035023b:83728b98188b1fa8bf69509e1796fb27
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196100~exp=1798217700~acl=/bpk-tv/Star_Sports_1_Tamil_HD_BTS/WDVLive/*~hmac=8d69d6680c3ed0a8d26f868099275a57c463a3e2d29a6ecc6df48ee0e51a977f"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197676~exp=1798219276~acl=/bpk-tv/Star_Sports_1_Tamil_HD_BTS/WDVLive/*~hmac=455c32a587b04f6e6cdc4561949fe565962c50dce33225a04138be0f124e90ea"}
 #EXTINF:-1 tvg-id="3277" tvg-logo="https://img.media.jio.com/tvpimages/19/19/302122_1749662923298_l_medium.jpg" group-title="Ae_Sports",Star Sports 1 Tamil HD
-https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_1_Tamil_HD_BTS/WDVLive/index.mpd?__hdnea__=st=1798196100~exp=1798217700~acl=/bpk-tv/Star_Sports_1_Tamil_HD_BTS/WDVLive/*~hmac=8d69d6680c3ed0a8d26f868099275a57c463a3e2d29a6ecc6df48ee0e51a977f
+https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_1_Tamil_HD_BTS/WDVLive/index.mpd?__hdnea__=st=1798197676~exp=1798219276~acl=/bpk-tv/Star_Sports_1_Tamil_HD_BTS/WDVLive/*~hmac=455c32a587b04f6e6cdc4561949fe565962c50dce33225a04138be0f124e90ea
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=bd9dfd385dbc56a99a048f88d3828571:eecf613dad0b8250ffaddc7ba86be68b,75ed4a2f9c96531fbdc16458ec75e24d:d61e00cf48a772526e85dccbdfc166ae,6c41267ed8725915bee0695dd5e76d40:4e2ba836b17c916e7368b30453987f2f,a2e868d50d315372a0e7375ee90375d1:0d885213a727867407ca23037e6ffe53,92cfd893ab8551d59a773afce91fc790:906e0d6c4accf6bdaad9a6167f8ae53a
 #EXTVLCOPT:http-user-agent=JioTVPlus/2.8.4_2076/PlugX(PlugX;JioSTB) JioTvPlus-AndroidTv
-#EXTHTTP:{"cookie":"__hdnea__=st=1798196100~exp=1798217700~acl=/bpk-tv/Star_Sports2_Tamil_HD_BTS/WDVLive/*~hmac=d123d2895dea7bb94b2641a18e714c12f9a46ca0056be049758bd3874a4bde66"}
+#EXTHTTP:{"cookie":"__hdnea__=st=1798197676~exp=1798219276~acl=/bpk-tv/Star_Sports2_Tamil_HD_BTS/WDVLive/*~hmac=8e97dc36f66a277978a324be715fa74955af71f84a227cce3ee9e60b31c8d887"}
 #EXTINF:-1 tvg-id="3273" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/Star_Sports_2_Tamil.png" group-title="Ae_Sports",Star Sports 2 Tamil HD
-https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports2_Tamil_HD_BTS/WDVLive/index.mpd?__hdnea__=st=1798196100~exp=1798217700~acl=/bpk-tv/Star_Sports2_Tamil_HD_BTS/WDVLive/*~hmac=d123d2895dea7bb94b2641a18e714c12f9a46ca0056be049758bd3874a4bde66
+https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports2_Tamil_HD_BTS/WDVLive/index.mpd?__hdnea__=st=1798197676~exp=1798219276~acl=/bpk-tv/Star_Sports2_Tamil_HD_BTS/WDVLive/*~hmac=8e97dc36f66a277978a324be715fa74955af71f84a227cce3ee9e60b31c8d887
 
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=491d9b88ad315df3a4339cf376b37bcd:237d0bf5abc3d195171722f8ef658871,3fd1dc4e7d64504bb229a7d67af2965b:30ec44b15101845c3e9fdab911f805f8
